@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Happy Birthday ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<script>
+
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+
+// شكل القلب
+function heart(t) {
+
+    const x = 16 * Math.pow(Math.sin(t), 3);
+
+    const y =
+        13 * Math.cos(t)
+        - 5 * Math.cos(2 * t)
+        - 2 * Math.cos(3 * t)
+        - Math.cos(4 * t);
+
+    return { x, y };
+}
+
+
+// إعدادات الرسم
+let t = 0;
+const scale = 15;
+
+ctx.strokeStyle = "hotpink";
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+
+ctx.beginPath();
+
+
+// رسم القلب تدريجيًا
+function drawHeart() {
+
+    if (t > Math.PI * 2) {
+
+        ctx.stroke();
+
+        // إعداد النص
+        ctx.font = "bold 36px Arial";
+        ctx.fillStyle = "hotpink";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        // تأثير إضاءة
+        ctx.shadowColor = "hotpink";
+        ctx.shadowBlur = 15;
+
+        // كتابة الرسالة
+        ctx.fillText(
+            "Happy Birthday",
+            canvas.width / 2,
+            canvas.height / 2
+        );
+
+        return;
+    }
+
+
+    const point = heart(t);
+
+    const x = canvas.width / 2 + point.x * scale;
+    const y = canvas.height / 2 - point.y * scale;
+
+
+    if (t === 0) {
+
+        ctx.moveTo(x, y);
+
+    } else {
+
+        ctx.lineTo(x, y);
+
+        ctx.stroke();
+    }
+
+
+    t += 0.02;
+
+    requestAnimationFrame(drawHeart);
+}
+
+
+// تشغيل الرسم
+drawHeart();
+
+</script>
+
+</body>
+</html>
